@@ -1,0 +1,503 @@
+﻿
+ RUN  v5.0.3 C:/figma
+
+ ❯ test/integration/sync-cli.test.ts (25 tests | 24 failed) 3864ms
+   ❯ IconSync CLI (25)
+     × previews, applies, removes stale files, and never rewrites an unchanged SVG or manifest 171ms
+     × keeps the failed SVG and stale files after partial export, with a structured log 147ms
+     × preserves the existing SVG and manifest when an export returns HTML with inline SVG 142ms
+     × resolves a library key and a scoped URL using config and CLI overrides 151ms
+     × reports a missing Figma node before writing with fetch 149ms
+     × reports a missing Figma node before writing with sync 165ms
+     × reports a missing Figma node before writing with sync 153ms
+     × accepts an existing empty scoped node and preserves previously managed SVGs 148ms
+     × reports a collision with a custom file separately from export and write errors 164ms
+     × rejects blank output directory "" before creating files 152ms
+     × rejects blank output directory "  " before creating files 164ms
+     × rejects an invalid Figma tree before deleting managed SVGs: malformed-tree 145ms
+     × rejects an invalid Figma tree before deleting managed SVGs: incomplete-container 155ms
+     × preserves existing files when a full file tree is incomplete or ambiguous: truncated-component 151ms
+     × preserves existing files when a full file tree is incomplete or ambiguous: duplicate-container 163ms
+     × rejects an ambiguous scope instead of using the first node with that ID 145ms
+     ✓ requires complete children only inside the requested scope 1-1 152ms
+     × requires complete children only inside the requested scope 1-2 159ms
+     × continues a scoped export when Figma omits unrelated pages or frames 161ms
+     × previews and writes an ID-based fallback for an overlong name 142ms
+     × allows deletion when the container has an explicitly empty children array 142ms
+     × reports a directory at the SVG path consistently in preview and apply 162ms
+     × preserves rate-limit status when resolving a library component set 153ms
+     × applies naming options from config and writes into nested paths 159ms
+     × returns the right exit codes and leaves the directory intact on early failures 167ms
+node.exe : 
+строка:1 знак:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+⎯⎯⎯⎯⎯⎯ Failed Tests 24 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/sync-cli.test.ts > IconSync CLI > previews, applies, removes stale files, and never rewrites an
+ unchanged SVG or manifest
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ test/integration/sync-cli.test.ts:55:27
+     53|   it('previews, applies, removes stale files, and never rewrites an un…
+     54|     const listed = cli(['fetch', ...key]);
+     55|     expect(listed.status).toBe(0);
+       |                           ^
+     56|     expect(listed.stdout).toContain('1:1\tIcon/Star\tIcons\tstar.svg');
+     57|     const preview = sync('initial', ['--dry-run']);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/24]⎯
+
+ FAIL  test/integration/sync-cli.test.ts > IconSync CLI > keeps the failed SVG and stale files after partial export, wi
+th a structured log
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ test/integration/sync-cli.test.ts:100:27
+     98|
+     99|   it('keeps the failed SVG and stale files after partial export, with …
+    100|     expect(sync().status).toBe(0);
+       |                           ^
+    101|     const before = await readFile(join(root, 'icons/user.svg'), 'utf8'…
+    102|     const result = sync('partial');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/24]⎯
+
+ FAIL  test/integration/sync-cli.test.ts > IconSync CLI > preserves the existing SVG and manifest when an export return
+s HTML with inline SVG
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ test/integration/sync-cli.test.ts:116:27
+    114|
+    115|   it('preserves the existing SVG and manifest when an export returns H…
+    116|     expect(sync().status).toBe(0);
+       |                           ^
+    117|     const paths = ['icons/star.svg', 'icons/old.svg', '.iconsync/manif…
+    118|     const before = await Promise.all(paths.map((path) => readFile(join…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/24]⎯
+
+ FAIL  test/integration/sync-cli.test.ts > IconSync CLI > resolves a library key and a scoped URL using config and CLI 
+overrides
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ test/integration/sync-cli.test.ts:141:28
+    139|     );
+    140|     const library = cli(['sync', '--config', 'iconsync.json']);
+    141|     expect(library.status).toBe(0);
+       |                            ^
+    142|     expect(await readdir(join(root, 'from-config'))).toEqual(['user.sv…
+    143|     const scoped = cli([
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/24]⎯
+
+ FAIL  test/integration/sync-cli.test.ts > IconSync CLI > reports a missing Figma node before writing with fetch
+ FAIL  test/integration/sync-cli.test.ts > IconSync CLI > reports a missing Figma node before writing with sync
+ FAIL  test/integration/sync-cli.test.ts > IconSync CLI > reports a missing Figma node before writing with sync
+AssertionError: expected 'node:internal/modules/esm/load:191\r\…' to contain 'Figma node 999:1 was not found'
+
+- Expected
++ Received
+
+- Figma node 999:1 was not found
++ node:internal/modules/esm/load:191
++     throw new ERR_UNSUPPORTED_ESM_URL_SCHEME(parsed, schemes);
++           ^
++ 
++ Error [ERR_UNSUPPORTED_ESM_URL_SCHEME]: Only URLs with a scheme in: file, data, and node are supported by the default
+ ESM loader. On Windows, absolute paths must be valid file:// URLs. Received protocol 'c:'
++     at throwIfUnsupportedURLScheme (node:internal/modules/esm/load:191:11)
++     at defaultLoadSync (node:internal/modules/esm/load:144:3)
++     at #loadAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:809:12)
++     at nextStep (node:internal/modules/customization_hooks:189:26)
++     at load (file:///C:/figma/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:5820)
++     at nextStep (node:internal/modules/customization_hooks:189:26)
++     at loadWithHooks (node:internal/modules/customization_hooks:374:18)
++     at #loadSync (node:internal/modules/esm/loader:832:16)
++     at ModuleLoader.load (node:internal/modules/esm/loader:790:26)
++     at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:501:31) {
++   code: 'ERR_UNSUPPORTED_ESM_URL_SCHEME'
++ }
++ 
++ Node.js v26.13.1
++
+
+ ❯ test/integration/sync-cli.test.ts:170:29
+    168|       ]);
+    169|       expect(result.status).toBe(1);
+    170|       expect(result.stderr).toContain('Figma node 999:1 was not found'…
+       |                             ^
+    171|       return expect(readdir(root)).resolves.toEqual([]);
+    172|     },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/24]⎯
+
+ FAIL  test/integration/sync-cli.test.ts > IconSync CLI > accepts an existing empty scoped node and preserves previousl
+y managed SVGs
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ test/integration/sync-cli.test.ts:176:27
+    174|
+    175|   it('accepts an existing empty scoped node and preserves previously m…
+    176|     expect(sync().status).toBe(0);
+       |                           ^
+    177|     const result = cli(
+    178|       [
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/24]⎯
+
+ FAIL  test/integration/sync-cli.test.ts > IconSync CLI > reports a collision with a custom file separately from export
+ and write errors
+Error: Missing report path
+ ❯ readLog test/integration/sync-cli.test.ts:46:20
+     44| async function readLog(stdout: string) {
+     45|   const path = /^JSON-отчёт: (.+)$/m.exec(stdout)?.[1];
+     46|   if (!path) throw new Error('Missing report path');
+       |                    ^
+     47|   const log = await readFile(join(root, path), 'utf8');
+     48|   expect(log).not.toContain(credentials);
+ ❯ test/integration/sync-cli.test.ts:201:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/24]⎯
+
+ FAIL  test/integration/sync-cli.test.ts > IconSync CLI > rejects blank output directory "" before creating files
+ FAIL  test/integration/sync-cli.test.ts > IconSync CLI > rejects blank output directory "  " before creating files
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ test/integration/sync-cli.test.ts:214:29
+    212|     async (outputDir) => {
+    213|       const result = cli(['sync', ...key, '--output-dir', outputDir]);
+    214|       expect(result.status).toBe(2);
+       |                             ^
+    215|       expect(result.stderr).toContain('Папка вывода не должна быть пус…
+    216|       expect(await readdir(root)).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/24]⎯
+
+ FAIL  test/integration/sync-cli.test.ts > IconSync CLI > rejects an invalid Figma tree before deleting managed SVGs: m
+alformed-tree
+ FAIL  test/integration/sync-cli.test.ts > IconSync CLI > rejects an invalid Figma tree before deleting managed SVGs: i
+ncomplete-container
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ test/integration/sync-cli.test.ts:223:29
+    221|     'rejects an invalid Figma tree before deleting managed SVGs: %s',
+    222|     async (mode) => {
+    223|       expect(sync().status).toBe(0);
+       |                             ^
+    224|       const manifest = await readFile(join(root, '.iconsync/manifest.j…
+    225|       const result = sync(mode);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/24]⎯
+
+ FAIL  test/integration/sync-cli.test.ts > IconSync CLI > preserves existing files when a full file tree is incomplete 
+or ambiguous: truncated-component
+ FAIL  test/integration/sync-cli.test.ts > IconSync CLI > preserves existing files when a full file tree is incomplete 
+or ambiguous: duplicate-container
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ test/integration/sync-cli.test.ts:246:47
+    244|     'preserves existing files when a full file tree is incomplete or a…
+    245|     async (mode) => {
+    246|       expect(sync('nested-component').status).toBe(0);
+       |                                               ^
+    247|       const nested = await readFile(join(root, 'icons/nested.svg'), 'u…
+    248|       const manifest = await readFile(join(root, '.iconsync/manifest.j…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/24]⎯
+
+ FAIL  test/integration/sync-cli.test.ts > IconSync CLI > rejects an ambiguous scope instead of using the first node wi
+th that ID
+AssertionError: expected 'node:internal/modules/esm/load:191\r\…' to contain 'Incomplete or ambiguous Figma file tr…'
+
+- Expected
++ Received
+
+- Incomplete or ambiguous Figma file tree
++ node:internal/modules/esm/load:191
++     throw new ERR_UNSUPPORTED_ESM_URL_SCHEME(parsed, schemes);
++           ^
++ 
++ Error [ERR_UNSUPPORTED_ESM_URL_SCHEME]: Only URLs with a scheme in: file, data, and node are supported by the default
+ ESM loader. On Windows, absolute paths must be valid file:// URLs. Received protocol 'c:'
++     at throwIfUnsupportedURLScheme (node:internal/modules/esm/load:191:11)
++     at defaultLoadSync (node:internal/modules/esm/load:144:3)
++     at #loadAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:809:12)
++     at nextStep (node:internal/modules/customization_hooks:189:26)
++     at load (file:///C:/figma/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:5820)
++     at nextStep (node:internal/modules/customization_hooks:189:26)
++     at loadWithHooks (node:internal/modules/customization_hooks:374:18)
++     at #loadSync (node:internal/modules/esm/loader:832:16)
++     at ModuleLoader.load (node:internal/modules/esm/loader:790:26)
++     at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:501:31) {
++   code: 'ERR_UNSUPPORTED_ESM_URL_SCHEME'
++ }
++ 
++ Node.js v26.13.1
++
+
+ ❯ test/integration/sync-cli.test.ts:270:27
+    268|     );
+    269|     expect(result.status).toBe(1);
+    270|     expect(result.stderr).toContain('Incomplete or ambiguous Figma fil…
+       |                           ^
+    271|     expect(await readdir(root)).toEqual([]);
+    272|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/24]⎯
+
+ FAIL  test/integration/sync-cli.test.ts > IconSync CLI > requires complete children only inside the requested scope 1-
+2
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ test/integration/sync-cli.test.ts:291:29
+    289|         'truncated-component',
+    290|       );
+    291|       expect(result.status).toBe(exitCode);
+       |                             ^
+    292|       expect(await readdir(root)).toEqual([]);
+    293|     },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/24]⎯
+
+ FAIL  test/integration/sync-cli.test.ts > IconSync CLI > continues a scoped export when Figma omits unrelated pages or
+ frames
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ test/integration/sync-cli.test.ts:308:27
+    306|       'truncated-unrelated-containers',
+    307|     );
+    308|     expect(result.status).toBe(0);
+       |                           ^
+    309|     expect(result.stdout).toContain('user.svg');
+    310|     expect(await readdir(root)).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/24]⎯
+
+ FAIL  test/integration/sync-cli.test.ts > IconSync CLI > previews and writes an ID-based fallback for an overlong name
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ test/integration/sync-cli.test.ts:316:28
+    314|     await mkdir(join(root, 'icons'));
+    315|     const preview = sync('long-name', ['--dry-run']);
+    316|     expect(preview.status).toBe(0);
+       |                            ^
+    317|     expect(preview.stdout).toContain('icon-1-1.svg');
+    318|     expect(await readdir(join(root, 'icons'))).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/24]⎯
+
+ FAIL  test/integration/sync-cli.test.ts > IconSync CLI > allows deletion when the container has an explicitly empty ch
+ildren array
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ test/integration/sync-cli.test.ts:329:27
+    327|
+    328|   it('allows deletion when the container has an explicitly empty child…
+    329|     expect(sync().status).toBe(0);
+       |                           ^
+    330|     const result = sync('empty-container');
+    331|     expect(result.status).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/24]⎯
+
+ FAIL  test/integration/sync-cli.test.ts > IconSync CLI > reports a directory at the SVG path consistently in preview a
+nd apply
+AssertionError: expected 'node:internal/modules/esm/load:191\r\…' to contain 'star.svg'
+
+- Expected
++ Received
+
+- star.svg
++ node:internal/modules/esm/load:191
++     throw new ERR_UNSUPPORTED_ESM_URL_SCHEME(parsed, schemes);
++           ^
++ 
++ Error [ERR_UNSUPPORTED_ESM_URL_SCHEME]: Only URLs with a scheme in: file, data, and node are supported by the default
+ ESM loader. On Windows, absolute paths must be valid file:// URLs. Received protocol 'c:'
++     at throwIfUnsupportedURLScheme (node:internal/modules/esm/load:191:11)
++     at defaultLoadSync (node:internal/modules/esm/load:144:3)
++     at #loadAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:809:12)
++     at nextStep (node:internal/modules/customization_hooks:189:26)
++     at load (file:///C:/figma/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:5820)
+
++     at nextStep (node:internal/modules/customization_hooks:189:26)
++     at loadWithHooks (node:internal/modules/customization_hooks:374:18)
++     at #loadSync (node:internal/modules/esm/loader:832:16)
++     at ModuleLoader.load (node:internal/modules/esm/loader:790:26)
++     at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:501:31) {
++   code: 'ERR_UNSUPPORTED_ESM_URL_SCHEME'
++ }
++ 
++ Node.js v26.13.1
++
+
+ ❯ test/integration/sync-cli.test.ts:343:28
+    341|     const preview = sync('initial', ['--dry-run']);
+    342|     expect(preview.status).toBe(1);
+    343|     expect(preview.stderr).toContain('star.svg');
+       |                            ^
+ Test Files  1 failed (1)
+      Tests  24 failed | 1 passed (25)
+   Start at  13:44:49
+   Duration  4.20s (tests 98%, transform 1%, import 1%)
+
+    344|     expect(preview.stdout).toContain('Новые: 3');
+    345|     expect(await readdir(join(root, 'icons'))).toEqual(['star.svg']);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/24]⎯
+
+ FAIL  test/integration/sync-cli.test.ts > IconSync CLI > preserves rate-limit status when resolving a library componen
+t set
+AssertionError: expected 'node:internal/modules/esm/load:191\r\…' to contain 'HTTP 429'
+
+- Expected
++ Received
+
+- HTTP 429
++ node:internal/modules/esm/load:191
++     throw new ERR_UNSUPPORTED_ESM_URL_SCHEME(parsed, schemes);
++           ^
++ 
++ Error [ERR_UNSUPPORTED_ESM_URL_SCHEME]: Only URLs with a scheme in: file, data, and node are supported by the default
+ ESM loader. On Windows, absolute paths must be valid file:// URLs. Received protocol 'c:'
++     at throwIfUnsupportedURLScheme (node:internal/modules/esm/load:191:11)
++     at defaultLoadSync (node:internal/modules/esm/load:144:3)
++     at #loadAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:809:12)
++     at nextStep (node:internal/modules/customization_hooks:189:26)
++     at load (file:///C:/figma/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:5820)
++     at nextStep (node:internal/modules/customization_hooks:189:26)
++     at loadWithHooks (node:internal/modules/customization_hooks:374:18)
++     at #loadSync (node:internal/modules/esm/loader:832:16)
++     at ModuleLoader.load (node:internal/modules/esm/loader:790:26)
++     at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:501:31) {
++   code: 'ERR_UNSUPPORTED_ESM_URL_SCHEME'
++ }
++ 
++ Node.js v26.13.1
++
+
+ ❯ test/integration/sync-cli.test.ts:358:27
+    356|     const result = cli(['fetch', '--library-key', 'throttled-set'], 'i…
+    357|     expect(result.status).toBe(1);
+    358|     expect(result.stderr).toContain('HTTP 429');
+       |                           ^
+    359|   });
+    360|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/24]⎯
+
+ FAIL  test/integration/sync-cli.test.ts > IconSync CLI > applies naming options from config and writes into nested pat
+hs
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ test/integration/sync-cli.test.ts:375:27
+    373|     );
+    374|     const result = cli(['sync', '--config', 'iconsync.json'], 'localiz…
+    375|     expect(result.status).toBe(0);
+       |                           ^
+    376|     expect(await readLog(result.stdout)).toMatchObject({
+    377|       creates: ['navigation/strelka-vlevo.svg'],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/24]⎯
+
+ FAIL  test/integration/sync-cli.test.ts > IconSync CLI > returns the right exit codes and leaves the directory intact 
+on early failures
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ test/integration/sync-cli.test.ts:385:57
+    383|
+    384|   it('returns the right exit codes and leaves the directory intact on …
+    385|     expect(cli(['sync', ...key], 'initial', '').status).toBe(2);
+       |                                                         ^
+    386|     await writeFile(join(root, 'bad.json'), '{broken');
+    387|     expect(cli(['sync', '--config', 'bad.json']).status).toBe(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/24]⎯
+

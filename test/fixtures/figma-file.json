@@ -1,0 +1,27 @@
+{
+  "name": "Example design",
+  "version": "fixture-revision",
+  "document": {
+    "id": "0:0",
+    "name": "Document",
+    "type": "DOCUMENT",
+    "children": [
+      {
+        "id": "0:1",
+        "name": "Icons",
+        "type": "CANVAS",
+        "children": [
+          { "id": "1:1", "name": "Icon/Star", "type": "COMPONENT", "children": [] },
+          { "id": "1:2", "name": "Icon/User", "type": "COMPONENT", "children": [] },
+          { "id": "1:9", "name": "Icon/Old", "type": "COMPONENT", "children": [] }
+        ]
+      },
+      {
+        "id": "0:2",
+        "name": "Other",
+        "type": "CANVAS",
+        "children": [{ "id": "2:1", "name": "Icon/Arrow", "type": "COMPONENT", "children": [] }]
+      }
+    ]
+  }
+}

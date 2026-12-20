@@ -1,0 +1,11 @@
+{
+  "source": {
+    "fileKey": "REPLACE_WITH_FIGMA_FILE_KEY"
+  },
+  "outputDir": "src/assets/icons",
+  "tokens": {
+    "рабочий": "REPLACE_WITH_FIGMA_TOKEN",
+    "личный": "REPLACE_WITH_ANOTHER_FIGMA_TOKEN"
+  },
+  "defaultToken": "рабочий"
+}

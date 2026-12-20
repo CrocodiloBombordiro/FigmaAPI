@@ -1,0 +1,7 @@
+﻿node.exe : Ошибка: В конфиге несколько токенов: рабочий, личный. Укажи --token <имя> или defaultToken в конфиге.
+строка:1 знак:136
++ ... se); $out = & node 'C:\figma\bin\iconsync.js' fetch --file-key file-A ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Ошибка: В конфи...oken в конфиге.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

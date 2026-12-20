@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "outputDir": "my-test-icons",
+  "icons": [
+    {
+      "sourceFileKey": "bsB2xMlOohVtMzQQwKDl3F",
+      "nodeId": "4:3",
+      "path": "test.svg",
+      "hash": "e75ee39d0259a5d48596e86f43b823d2993aae8af7ead35a232221f46f7d532d"
+    },
+    {
+      "sourceFileKey": "bsB2xMlOohVtMzQQwKDl3F",
+      "nodeId": "5:5",
+      "path": "goal-chi-amendments-in-constitution-1.svg",
+      "hash": "30de8b357756023723bde530180b3465ec945320652737648ceac7c14a7a4856"
+    },
+    {
+      "sourceFileKey": "bsB2xMlOohVtMzQQwKDl3F",
+      "nodeId": "5:6",
+      "path": "photo-2025-07-26-16-27-33-1.svg",
+      "hash": "2de7353ed1dc387cb50b43c609300cbdd80874c0bd46b746ff8ecb4987f5053d"
+    }
+  ]
+}
